@@ -377,5 +377,5 @@ h3.small{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transf
 }
 
 /* Bottoni con il font del testo, non maiuscoli (richiesta di Mattia 28/10) */
-.btn,.text-link,.main-nav a.nav-cta,.mobile-nav .btn,.anchor-nav a{font-family:var(--text);font-size:16px;letter-spacing:.01em;text-transform:none;font-weight:500;}
-.main-nav a.nav-cta{font-size:15px;}
+.btn,.text-link,.main-nav a,.mobile-nav a.btn,.anchor-nav a{font-family:var(--text);font-size:16px;letter-spacing:.01em;text-transform:none;font-weight:500;}
+.main-nav a{font-size:15px;}
