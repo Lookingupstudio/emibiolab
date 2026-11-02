@@ -398,3 +398,15 @@ body{font-variant-numeric:lining-nums;}
 /* Segnaposto senza bordi tratteggiati (richiesta di Mattia 28/10) */
 .ph{outline:none;}
 .ph-tag{border:0;padding:0;background:none;opacity:.75;}
+
+/* Tutti i numeri (prezzi, orari, date, anni, posti) col font dei pulsanti (richiesta di Mattia 2/11) */
+.path .price,.date-row .when span,.date-row .seats,.timeline .year,.academy-price{font-family:var(--text);font-variant-numeric:lining-nums;letter-spacing:.01em;text-transform:none;}
+.path .price{font-size:15px;font-weight:500;}
+.date-row .when span{font-size:14px;}
+.date-row .seats{font-size:13px;}
+.timeline .year{font-size:15px;font-weight:500;}
+.academy-price{font-size:16px;font-weight:500;}
+
+/* Niente bordi tratteggiati o a pallini da nessuna parte (richiesta di Mattia 2/11) */
+.ph,.ph *{outline:none !important;}
+.ph-tag,.draft-tag{border:0 !important;}
