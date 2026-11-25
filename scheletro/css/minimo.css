@@ -53,3 +53,20 @@ h2,.porta .titolo,.home-striscia.minima b{font-weight:400!important;letter-spaci
 .lead{font-weight:400!important}
 .logo{font-family:'Gloock',Georgia,serif!important;font-weight:400!important;font-size:22px!important;letter-spacing:0!important;text-transform:none}
 .menu a{font-weight:500!important;letter-spacing:.08em!important}
+
+/* Telefono (Mattia 25/11): più coerente, senza immagini. Le tre direzioni diventano titoli grandi
+   con una riga sotto e una freccia, stesso ritmo della striscia in fondo. */
+@media (max-width:860px){
+  .home{gap:44px!important;padding-top:40px!important;min-height:0!important}
+  .home-alto h1{font-size:15vw!important}
+  .home-alto .lead{font-size:17px!important}
+  .home-porte{gap:26px!important}
+  .home-porte .foto{display:none!important}
+  .home-porte .porta .riga{flex-direction:row!important;align-items:flex-end;justify-content:space-between}
+  .home-porte .titolo{font-size:38px!important;line-height:1!important}
+  .home-porte .titolo::after{content:none}
+  .home-porte .porta .riga::after{content:"→";font-size:20px;color:var(--tenue);padding-bottom:4px}
+  .home-porte p{font-size:14px;margin-top:6px!important}
+  .home-striscia.minima{grid-template-columns:1fr 1fr;gap:26px 20px!important}
+  .home-striscia.minima b{font-size:18px!important}
+}
