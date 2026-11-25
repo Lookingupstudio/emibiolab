@@ -194,3 +194,17 @@ h2{letter-spacing:0;line-height:1.08}
 .home-striscia{align-items:center}
 .striscia-fondatrice{flex-wrap:nowrap}
 .striscia-fondatrice .vai{margin-left:auto}
+
+/* bottoni sempre allineati (Mattia 25/11): nelle griglie il bottone sta in fondo alla scheda, alla stessa altezza */
+.porta{display:flex;flex-direction:column;height:100%}
+.porta .riga{flex:1;display:flex;flex-direction:column;justify-content:flex-start}
+.porta .riga .vai{margin-top:auto;align-self:flex-start}
+.porta .riga > div{margin-bottom:16px}
+/* striscia della home: tre colonne con il bottone in basso, sulla stessa riga */
+.home-striscia{align-items:stretch}
+.striscia-fondatrice{display:grid!important;grid-template-columns:52px 1fr;column-gap:14px;row-gap:12px;align-items:center}
+.striscia-fondatrice .mini{grid-row:1}
+.striscia-fondatrice .vai{grid-column:1/3;justify-self:start;margin:auto 0 0 0!important}
+.striscia-voce{display:flex;flex-direction:column}
+.striscia-voce .vai{margin-top:auto!important}
+.striscia-voce b,.striscia-fondatrice b{margin-bottom:2px}
