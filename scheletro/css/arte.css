@@ -99,3 +99,14 @@ body[data-pagina="home"] .piede{display:none}
   background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);font-size:16px;transition:background .3s,transform .3s}
 .storia-scelte a small{font-size:12px;color:rgba(255,255,255,.65)}
 .storia-scelte a:hover,.storia-scelte a:focus-visible{background:rgba(255,255,255,.24);transform:translateX(4px);outline:none}
+
+/* 25/11 notte (Mattia): fondo nero pieno, bio sotto "Emi BioLab", frase a destra, prossimo workshop in basso a destra */
+html,body{background:#000!important}
+.testa,.menu{background:rgba(0,0,0,.8)!important}
+.avatar.storia::after{border-color:#000}
+.arte{grid-template-rows:auto 1fr auto!important}
+.arte-testa{display:flex!important;justify-content:space-between!important;align-items:flex-start!important;gap:40px;flex-wrap:wrap}
+.arte-testa p.arte-destra{font-size:14px;line-height:1.6;color:var(--tenue);text-align:right;max-width:360px;margin:6px 0 0}
+.arte-piede{display:flex;justify-content:space-between;gap:24px;font-size:14px}
+.arte-piede a{text-decoration:none;color:var(--tenue);transition:color .4s}.arte-piede a:hover{color:var(--testo)}
+@media (max-width:860px){.arte-testa p.arte-destra{text-align:left}}
