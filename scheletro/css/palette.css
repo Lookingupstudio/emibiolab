@@ -48,3 +48,10 @@ a:hover{color:inherit}
 .arte-porte a:hover .parola{font-style:normal!important;transform:translateX(10px)!important}
 .arte-porte .parola{display:inline-block}.arte-porte a.prova-acqua .parola{color:#fff!important;transform:translateX(10px)}.arte-porte a.prova-acqua .sotto{opacity:1;transform:none}
 .arte-porte a.prova-acqua .parola{color:#fff!important}
+/* effetto onda: al passaggio le lettere salgono e scendono una dopo l'altra, come un'onda che scorre */
+.arte-porte .parola{filter:none!important}
+.arte-porte .lettera{display:inline-block;transform:translateY(0);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+@media (prefers-reduced-motion:no-preference){
+  .arte-porte a:hover .lettera,.arte-porte a.prova-acqua .lettera{animation:onda 1.8s ease-in-out infinite;animation-delay:calc(var(--i) * .09s)}
+}
+@keyframes onda{0%,100%{transform:translateY(0)}50%{transform:translateY(-.09em)}}
