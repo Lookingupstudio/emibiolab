@@ -1,0 +1,9 @@
+/* Prova font (Mattia 25/11): General Sans, quello del riferimento Focus Industries.
+   Gratuito anche per uso commerciale (Fontshare, Indian Type Foundry). */
+@import url("https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap");
+:root{--serif:"General Sans",Helvetica,Arial,sans-serif}
+body,button,input,select,textarea{font-family:"General Sans",Helvetica,Arial,sans-serif!important}
+body *:not(code):not(.mono){font-family:inherit!important}
+h1,.h1,.arte-testa h1{font-weight:600!important;letter-spacing:-.035em!important;line-height:.95!important}
+.arte .profilo .bio b,.arte-tre b,.storia-domanda{font-weight:500!important;letter-spacing:-.02em}
+.logo{font-weight:600}
