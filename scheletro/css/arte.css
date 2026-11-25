@@ -34,3 +34,8 @@ body[data-pagina="home"] .piede{display:none}
   .arte-porte .sotto{display:none}.arte-vis{display:none}
 }
 @media (prefers-reduced-motion:reduce){.arte-testa,.arte-piede,.arte-porte a{animation:none}}
+@media (max-width:760px){
+  .arte-porte .parola{font-size:18vw}
+  .arte-porte a::after{content:"→";font-size:18px;color:var(--tenue);align-self:center}
+  .arte-porte{margin:40px 0}
+}
