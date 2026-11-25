@@ -1,0 +1,73 @@
+/* Emi BioLab · art direction chiara (25/11/2026) dalle note di Emi
+   Palette esplorativa di Emi: Lagoon black #202326, Mineral grey #777F7F, Pearl grey #C3CED0,
+   Sea glass #B7C6C3, Iridescent lilac #A8A1BB, Salt white #D5D5D0.
+   Fondo chiaro freddo, testi quasi neri, fasce scure per profondità. Font come test3. */
+:root{--fondo:#eef0ef;--fondo2:#e4e8e8;--testo:#202326;--tenue:#5f6868;--slate:#777F7F;--linea:rgba(32,35,38,.14);
+  --perla:#C3CED0;--seaglass:#B7C6C3;--lilla:#A8A1BB;--sale:#D5D5D0;--laguna:#202326;--petrolio:#2f4b53;--verde:#5d7a6f}
+html,body{background:var(--fondo);color:var(--testo)}
+::selection{background:var(--lilla);color:var(--laguna)}
+
+.bozza-barra{background:var(--laguna);color:#e9ecec}
+.bozza{color:#7d6f9c}
+.testa{background:rgba(238,240,239,.9);border-bottom:1px solid var(--linea)}
+.menu .cta{border-color:var(--testo)}
+.menu .cta:hover{background:var(--testo);color:var(--fondo)}
+@media (max-width:860px){.menu{background:var(--fondo)}}
+.lead{color:var(--testo)}
+.btn,.btn.linea,.btn.rosa{color:var(--testo);border-color:var(--testo)}
+.btn:hover{background:var(--testo);color:var(--fondo)}
+.info,.dati{border-top-color:var(--testo)}
+.modulo input,.modulo select,.modulo textarea,.news{border-bottom-color:var(--testo)}
+.filtri select option,.modulo select option{background:#fff}
+.filtri button.attivo{background:var(--testo);color:var(--fondo)}
+.stato{border-color:var(--testo)}
+.prossimo .pallino{background:var(--lilla)}
+
+/* segnaposto: toni della palette, alternati chiari e scuri come le foto vere */
+.segnaposto{background:linear-gradient(160deg,var(--perla),#b9c6c9 60%,#cdd6d7);color:#4f5a5c}
+.segnaposto span{color:#4f5a5c}
+.c-grande .segnaposto,.pausa-img .segnaposto{background:linear-gradient(170deg,#2a3134,#202326 55%,#2f3d42);color:#9aa6a8}
+.c-grande .segnaposto span,.pausa-img .segnaposto span{color:#9aa6a8}
+.c-macro .segnaposto,.emi-macro .segnaposto{background:linear-gradient(135deg,#b8b2cb,#a8a1bb 40%,#c9d3d4 75%,#b7c6c3)}
+.c-sequenza .segnaposto{background:linear-gradient(160deg,var(--seaglass),#a9bbb7)}
+.c-progetti .segnaposto{background:linear-gradient(170deg,#3a4c52,#2f4b53 60%,#455a5c);color:#a9b8ba}
+.c-progetti .segnaposto span{color:#a9b8ba}
+.porta:nth-child(3n+2) .segnaposto{background:linear-gradient(160deg,var(--seaglass),#a9bbb7)}
+.porta:nth-child(3n) .segnaposto{background:linear-gradient(170deg,#2d3639,#202326);color:#9aa6a8}
+.porta:nth-child(3n) .segnaposto span{color:#9aa6a8}
+.nomi span.logo-box{background:var(--fondo2);color:var(--slate)}
+
+/* HOME: la prima schermata resta per scegliere; sotto, pause di immagini */
+body[data-pagina="home"] .piede{display:block}
+.c-piede a{color:var(--testo)}
+.pausa{padding-top:clamp(56px,9vw,140px)}
+.pausa-scura{background:var(--laguna);color:#e9ecec;padding:0;margin-top:clamp(40px,6vw,80px)}
+.pausa-img{height:clamp(320px,70vh,760px)}
+.pausa-img img,.pausa-img .segnaposto{width:100%;height:100%;object-fit:cover}
+.pausa-frase{font-family:var(--serif);font-size:clamp(32px,4.4vw,72px);line-height:1;padding-top:40px;padding-bottom:56px;max-width:900px;margin-left:auto;margin-right:max(var(--gut),calc((100vw - var(--max))/2 + var(--gut)))}
+.sequenza{display:grid;grid-template-columns:1.2fr .8fr 1fr .7fr;gap:10px;align-items:end}
+.sequenza > div{overflow:hidden}
+.sequenza > div:nth-child(1){aspect-ratio:4/5}
+.sequenza > div:nth-child(2){aspect-ratio:3/4}
+.sequenza > div:nth-child(3){aspect-ratio:1/1}
+.sequenza > div:nth-child(4){aspect-ratio:2/3}
+.sequenza .segnaposto{height:100%}
+.sequenza > div:nth-child(2) .segnaposto{background:linear-gradient(160deg,var(--seaglass),#a9bbb7)}
+.sequenza > div:nth-child(3) .segnaposto{background:linear-gradient(160deg,#5d7a6f,#4a6a60);color:#d5ddd9}
+.sequenza > div:nth-child(3) .segnaposto span{color:#d5ddd9}
+.sequenza > div:nth-child(4) .segnaposto{background:linear-gradient(135deg,#b8b2cb,#a8a1bb 40%,#c9d3d4)}
+.emi-blocco{display:grid;grid-template-columns:4fr 5fr 3fr;gap:clamp(20px,3vw,48px);align-items:end;padding-bottom:clamp(40px,6vw,96px)}
+.emi-ritratto{aspect-ratio:3/4}
+.emi-macro{aspect-ratio:1/1;align-self:start}
+.emi-ritratto .segnaposto,.emi-macro .segnaposto{height:100%}
+.emi-testo h2{font-size:clamp(34px,3.4vw,56px)}
+.emi-testo p{margin:14px 0 18px;color:var(--tenue);max-width:380px}
+/* hover e piccoli zoom, discreti */
+.c-img,.porta .foto,.pausa-img,.sequenza > div{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.c-img:hover,.sequenza > div:hover{transform:scale(1.015)}
+@media (max-width:860px){
+  .sequenza{grid-template-columns:1fr 1fr}
+  .emi-blocco{grid-template-columns:1fr 1fr}
+  .emi-testo{grid-column:1/3;grid-row:1}
+  .pausa-frase{margin-left:0}
+}

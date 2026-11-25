@@ -6,7 +6,7 @@ HEAD='''<!doctype html>
 <meta property="og:title" content="{t}"><meta property="og:description" content="{d}"><meta property="og:image" content="../img/filato-ciotola-blu.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/tema-test3.css"></head>
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/tema-test3.css"><link rel="stylesheet" href="css/tema-chiaro.css"></head>
 <body data-pagina="{p}" data-sezione="{s}">
 <main>
 {body}
@@ -49,6 +49,27 @@ pagine['index.html']=('Emi BioLab · Independent Design & Research Practice','Em
     <span data-prossimo class="prossimo"></span>
   </div>
 </div>
+<section class="pausa pausa-scura">
+  <div class="pausa-img"><img src="../img/laguna-mani-ramo.jpg" alt="Full width · lagoon surface, algae, reflections"></div>
+  <p class="pausa-frase wrap">Matter is not neutral. It behaves.</p>
+</section>
+<section class="pausa wrap">
+  <div class="sequenza">
+    <div><img src="../img/miscela-ciotola.jpg" alt="Liquid"></div>
+    <div><img src="../img/mani-filato.jpg" alt="Gel"></div>
+    <div><img src="../img/filato-verde.jpg" alt="Filament"></div>
+    <div><img src="../img/filato-perlato.jpg" alt="Dry yarn"></div>
+  </div>
+</section>
+<section class="pausa wrap emi-blocco">
+  <div class="emi-ritratto"><img src="../img/ritratto-berlino.jpg" alt="Vertical · Emi at work"></div>
+  <div class="emi-testo">
+    <h2>Carola Emanuela Godja</h2>
+    <p>Designer &amp; researcher, founder of Emi BioLab. Iuav, TEDxVenezia, Ocean Space.</p>
+    <a class="vai" href="about.html">About →</a>
+  </div>
+  <div class="emi-macro"><img src="../img/berlino-filati-colori.jpg" alt="Macro · iridescent membrane"></div>
+</section>
 """)
 
 pagine['education.html']=('Education · Emi BioLab','Workshops, online courses and the future Emi BioLab School: learn to understand materials, not just follow a recipe.','','education',
