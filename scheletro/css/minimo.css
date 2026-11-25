@@ -70,3 +70,19 @@ h2,.porta .titolo,.home-striscia.minima b{font-weight:400!important;letter-spaci
   .home-striscia.minima{grid-template-columns:1fr 1fr;gap:26px 20px!important}
   .home-striscia.minima b{font-size:18px!important}
 }
+
+/* Founder come un profilo Instagram: foto tonda + nome + bio breve */
+.home-striscia.minima .profilo{flex-direction:row!important;gap:14px!important;align-items:flex-start}
+.profilo .avatar{flex:none;width:56px;height:56px;border-radius:50%;
+  background:linear-gradient(135deg,rgba(195,206,208,.35),rgba(168,161,187,.28));
+  box-shadow:0 0 0 2px #1d2125,0 0 0 3px rgba(255,255,255,.25)}
+.profilo .bio{display:flex;flex-direction:column;gap:2px}
+.profilo .bio span{font-size:13px;line-height:1.45;color:var(--tenue)}
+.profilo .bio .link{color:var(--testo);margin-top:4px}
+.home-striscia.minima{grid-template-columns:1.4fr 1fr 1fr 1fr}
+@media (max-width:860px){.home-striscia.minima .profilo{grid-column:1/3}}
+.profilo .bio b{color:var(--testo)!important;opacity:1}
+@media (max-width:860px){
+  .home-striscia.minima{grid-template-columns:1fr 1fr!important}
+  .home-striscia.minima .profilo{grid-column:1/3}
+}
