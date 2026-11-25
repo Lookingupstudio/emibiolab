@@ -19,7 +19,9 @@
     return { x: Math.random() * innerWidth, y: y ?? Math.random() * innerHeight, r, v: 0,
              scivola: r > 5 && Math.random() < .35, scia: [] };
   }
+  const GOCCE = false; // gocce tolte (Mattia 25/11): resta solo il gradiente
   function semina() {
+    if (!GOCCE) { gocce = []; return; }
     const n = Math.round(innerWidth * innerHeight / 5200);
     gocce = Array.from({ length: n }, () => goccia());
   }
