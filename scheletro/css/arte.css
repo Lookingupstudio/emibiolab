@@ -54,3 +54,10 @@ body[data-pagina="home"] .piede{display:none}
 .arte-titolo{display:flex;flex-direction:column;gap:22px}
 .arte-testa{align-items:flex-start}
 .arte .profilo{text-decoration:none}.arte .profilo .bio span{text-decoration:none}
+.arte-testa p.arte-frase{text-align:left;margin:0}
+/* con bio e frase in alto, le tre parole stanno comunque in una schermata */
+@media (min-width:861px){
+  .arte{padding-top:clamp(28px,6vh,80px)}
+  .arte-porte{margin:clamp(24px,4vh,56px) 0}
+  .arte-porte .parola{font-size:clamp(64px,min(10.5vw,13.5vh),168px)}
+}
