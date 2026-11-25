@@ -31,3 +31,4 @@ a:hover{color:inherit}
 .arte .profilo .bio-ig{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:inherit}
 .arte .profilo .bio-ig:hover b{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
 .arte .profilo .bio .link{text-decoration:none;margin-top:6px}
+.arte .profilo button.bio-ig{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:2px}.arte .profilo button.bio-ig:focus-visible{outline:2px solid #fff;outline-offset:4px}

@@ -4,7 +4,7 @@
 <meta property="og:title" content="Emi BioLab · Independent Design & Research Practice"><meta property="og:description" content="Emi BioLab is an independent design and research practice in Venice exploring matter through experimentation."><meta property="og:image" content="../img/filato-ciotola-blu.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=r8"><link rel="stylesheet" href="css/tema-test3.css?v=r9"><link rel="stylesheet" href="css/arte.css?v=n3"><link rel="stylesheet" href="css/palette.css?v=c5"></head>
+<link rel="stylesheet" href="css/style.css?v=r8"><link rel="stylesheet" href="css/tema-test3.css?v=r9"><link rel="stylesheet" href="css/arte.css?v=n3"><link rel="stylesheet" href="css/palette.css?v=c6"></head>
 <body data-pagina="home" data-sezione="">
 <main>
 
@@ -28,7 +28,7 @@
   <footer class="arte-piede">
     <div class="profilo">
       <button class="avatar storia" type="button" aria-label="Open Carola's story: choose where to go" aria-haspopup="dialog"><img data-vera src="img/carola-avatar.jpg" alt="Carola Emanuela Godja" width="120" height="120"></button>
-      <div class="bio"><a class="bio-ig" href="https://www.instagram.com/emibiolab/" target="_blank" rel="noopener" title="Instagram"><b>Carola Emanuela Godja</b><span>Designer &amp; researcher · Founder of Emi BioLab</span><span>Iuav · TEDxVenezia speaker · Venice</span></a><a href="about.html" class="link">About →</a></div>
+      <div class="bio"><button class="bio-ig apri-storia" type="button" aria-haspopup="dialog"><b>Carola Emanuela Godja</b><span>Designer &amp; researcher · Founder of Emi BioLab</span><span>Iuav · TEDxVenezia speaker · Venice</span></button><a href="about.html" class="link">About →</a></div>
     </div>
     <a href="workshop.html?w=algi-yarn-live">Next live workshop · 5 December</a></footer>
   <div class="arte-vis" aria-hidden="true"><span></span></div>
@@ -53,7 +53,7 @@
   let timer;
   const apri=()=>{v.hidden=false;requestAnimationFrame(()=>v.classList.add('aperta'));btn.classList.add('vista');document.body.style.overflow='hidden';v.querySelector('.storia-scelte a').focus({preventScroll:true});clearTimeout(timer);timer=setTimeout(chiudi,15000);};
   const chiudi=()=>{v.classList.remove('aperta');document.body.style.overflow='';clearTimeout(timer);setTimeout(()=>{v.hidden=true;btn.focus({preventScroll:true});},350);};
-  btn.addEventListener('click',apri);
+  btn.addEventListener('click',apri);document.querySelectorAll('.apri-storia').forEach(b=>b.addEventListener('click',apri));
   v.querySelector('.storia-chiudi').addEventListener('click',chiudi);
   v.addEventListener('click',e=>{if(e.target===v)chiudi();});
   addEventListener('keydown',e=>{if(e.key==='Escape'&&!v.hidden)chiudi();});
