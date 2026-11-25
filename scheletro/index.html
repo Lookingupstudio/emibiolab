@@ -89,8 +89,8 @@ header .cta{border:1px solid rgba(255,255,255,.7);padding:7px 12px;font-family:"
 </head>
 <body>
 
-<div class="bozza-barra">Site skeleton from Emi's brief · home with real footage, inner pages with placeholders</div>
-<div class="carica mono" id="carica">Loading matter · <span id="perc">0</span>%</div>
+<div class="bozza-barra">Site skeleton from Emi's brief · structure for review · photos and video are placeholders</div>
+<div class="carica mono" id="carica"></div>
 
 <div class="scena"><canvas id="scena"></canvas></div>
 <div class="velo"></div>
@@ -135,25 +135,37 @@ header .cta{border:1px solid rgba(255,255,255,.7);padding:7px 12px;font-family:"
 </section>
 
 <p class="scorri mono" id="scorri">Scroll</p>
-<div class="avanz mono"><span>Real footage · alginate filament</span><div class="linea"><i id="linea"></i></div><span id="cont">001 / 200</span></div>
+<div class="avanz mono"><div class="linea"><i id="linea"></i></div></div>
 <div class="pista"></div>
 
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
 var Q=new URLSearchParams(location.search),AUTO=Q.get('auto')==='1',POS=Q.get('pos');if(POS!==null){document.getElementById('carica').style.display='none';document.getElementById('scorri').style.display='none'}
 var cv=document.getElementById('scena'),cx=cv.getContext('2d');
-var mob=innerWidth<=820,N=200,dir=mob?'../test3/frames/m/':'../test3/frames/d/',img=[],caricate=0;
-var caps=[].slice.call(document.querySelectorAll('.cap')),linea=document.getElementById('linea'),cont=document.getElementById('cont'),scorri=document.getElementById('scorri');
-function pad(n){return ('00'+n).slice(-3)}
-for(var i=0;i<N;i++){(function(i){var im=new Image();im.onload=im.onerror=function(){caricate++;document.getElementById('perc').textContent=Math.round(caricate/N*100);if(caricate>=Math.min(N,40))document.getElementById('carica').classList.add('via')};im.src=dir+pad(i+1)+'.jpg';img.push(im)})(i)}
-var D=Math.min(2,devicePixelRatio||1);
+var caps=[].slice.call(document.querySelectorAll('.cap')),linea=document.getElementById('linea'),scorri=document.getElementById('scorri');
+document.getElementById('carica').classList.add('via');
+var D=Math.min(1.5,devicePixelRatio||1);
 function size(){cv.width=innerWidth*D;cv.height=innerHeight*D}
 size();addEventListener('resize',size);
-function ok(im){return im&&im.complete&&im.naturalWidth}
-function piu(k){for(var j=k;j>=0;j--)if(ok(img[j]))return img[j];return null}
-function copri(im,alpha,zoom){
-  var W=cv.width,H=cv.height,s=Math.max(W/im.naturalWidth,H/im.naturalHeight)*zoom,w=im.naturalWidth*s,h=im.naturalHeight*s;
-  cx.globalAlpha=alpha;cx.drawImage(im,(W-w)/2,(H-h)/2,w,h);
+/* gradienti leggeri al posto del video: tre macchie di colore morbide che si spostano con lo scroll */
+var macchie=[
+  {c:[47,75,83],   x:[.75,.25,.6],  y:[.3,.6,.2],  r:[.7,.9,.6],  a:.55}, /* petrolio */
+  {c:[183,198,195],x:[.2,.7,.35],   y:[.75,.3,.8], r:[.5,.6,.7],  a:.16}, /* sea glass */
+  {c:[168,161,187],x:[.55,.85,.15], y:[.1,.85,.45],r:[.45,.55,.5],a:.14}  /* lilla */
+];
+function lerp3(v,t){var k=t*2,i=Math.min(1,Math.floor(k)),f=k-i;return v[i]+(v[i+1]-v[i])*f}
+function disegna(t,tempo){
+  var W=cv.width,H=cv.height;
+  cx.globalCompositeOperation='source-over';cx.fillStyle='#1d2125';cx.fillRect(0,0,W,H);
+  cx.globalCompositeOperation='lighter';
+  macchie.forEach(function(m,i){
+    var ond=Math.sin(tempo*.00025+i*2)*.03;
+    var x=(lerp3(m.x,t)+ond)*W,y=(lerp3(m.y,t)-ond)*H,r=lerp3(m.r,t)*Math.max(W,H);
+    var g=cx.createRadialGradient(x,y,0,x,y,r);
+    g.addColorStop(0,'rgba('+m.c+','+m.a+')');g.addColorStop(1,'rgba('+m.c+',0)');
+    cx.fillStyle=g;cx.fillRect(0,0,W,H);
+  });
+  cx.globalCompositeOperation='source-over';
 }
 function clamp(x){return Math.min(1,Math.max(0,x))}
 var prog=0;
@@ -161,11 +173,7 @@ function frame(){
   var max=document.documentElement.scrollHeight-innerHeight,p=max>0?clamp(scrollY/max):0;
   prog+=(p-prog)*.18; // inerzia: il video scorre morbido anche con la rotella
   if(POS!==null)prog=+POS; // solo per gli screenshot di prova
-  var f=prog*(N-1),k=Math.floor(f),t=f-k;
-  var a=piu(k),b=ok(img[k+1])?img[k+1]:null;
-  // profondita: lenta spinta in avanti con lo scroll
-  var zoom=1.02+prog*.14+Math.sin(prog*Math.PI)*.03;
-  if(a){copri(a,1,zoom);if(b&&t>0)copri(b,t,zoom)}
+  disegna(prog,performance.now());
   cx.globalAlpha=1;
   caps.forEach(function(c){
     var da=+c.dataset.da,ad=+c.dataset.a,m=(ad-da)*.25;
@@ -176,7 +184,6 @@ function frame(){
     c.classList.toggle('attivo',o>.5);
   });
   linea.style.width=(prog*100).toFixed(2)+'%';
-  cont.textContent=pad(Math.round(prog*(N-1))+1)+' / '+N;
   scorri.style.opacity=prog>.02?0:1;
   requestAnimationFrame(frame);
 }
