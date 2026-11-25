@@ -139,3 +139,11 @@ body[data-pagina="home"] .piede{display:none}
   box-shadow:0 0 18px rgba(154,140,204,.6),0 0 38px rgba(143,195,185,.35)!important}
 /* tutti i testi allineati sulla stessa linea a sinistra: foto sopra, nome e bio sotto (come il profilo IG da telefono) */
 .arte .profilo{flex-direction:column!important;align-items:flex-start!important;gap:18px!important}
+/* di nuovo i colori delle storie Instagram (Mattia 25/11) */
+.avatar.storia{padding:3.5px;background:conic-gradient(from 210deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#feda75)!important;
+  box-shadow:0 0 18px rgba(214,41,118,.35),0 0 32px rgba(250,126,30,.18)!important}
+@media (prefers-reduced-motion:no-preference){.avatar.storia:not(.vista){animation:anello 3.5s ease-in-out infinite!important}}
+/* statement in risalto */
+html body .arte-testa p.arte-frase{font-family:var(--serif)!important;font-weight:300;font-size:clamp(26px,2.7vw,42px)!important;line-height:1.22!important;
+  color:var(--testo)!important;max-width:820px;letter-spacing:-.01em;margin-top:clamp(8px,2vh,24px)!important}
+html body .arte-testa p.arte-frase{max-width:1000px}html body .arte-titolo{max-width:1000px!important}
