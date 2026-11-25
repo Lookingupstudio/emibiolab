@@ -100,3 +100,11 @@ h2,.porta .titolo,.home-striscia.minima b{font-weight:400!important;letter-spaci
   .home-alto .profilo{margin-top:26px;max-width:none}
   .home-striscia.minima{grid-template-columns:1fr 1fr!important}
 }
+/* Carola sotto il titolo anche da computer (Mattia 25/11) */
+.home-alto{grid-template-columns:1fr!important}
+.home-alto .profilo{margin-top:28px;max-width:none}
+.home{grid-template-rows:auto auto auto!important;align-content:start;gap:clamp(26px,4vh,48px)!important;padding-top:clamp(24px,4.5vh,56px)!important}
+.home-alto .profilo{margin-top:22px}
+.home-alto .profilo .avatar{width:54px;height:54px}
+.home-alto h1{font-size:clamp(48px,min(7vw,11.5vh),112px)!important}
+.home-porte .foto{height:clamp(100px,15vh,200px)!important}
