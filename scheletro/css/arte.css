@@ -39,3 +39,14 @@ body[data-pagina="home"] .piede{display:none}
   .arte-porte a::after{content:"→";font-size:18px;color:var(--tenue);align-self:center}
   .arte-porte{margin:40px 0}
 }
+
+/* Founder come profilo Instagram in basso (Mattia 25/11) */
+.arte-piede .profilo{display:flex;gap:14px;align-items:center;color:var(--testo)}
+.arte-piede .profilo .avatar{flex:none;width:56px;height:56px;border-radius:50%;
+  background:linear-gradient(135deg,rgba(195,206,208,.35),rgba(168,161,187,.28));
+  box-shadow:0 0 0 2px #1d2125,0 0 0 3px rgba(255,255,255,.25)}
+.arte-piede .profilo .bio{display:flex;flex-direction:column;gap:2px}
+.arte-piede .profilo .bio b{font-family:var(--serif);font-weight:400;font-size:19px;line-height:1.15;color:var(--testo)}
+.arte-piede .profilo .bio span{font-size:13px;line-height:1.45;color:var(--tenue)}
+.arte-piede .profilo .bio .link{color:var(--testo);margin-top:3px}
+.arte-piede .profilo:hover b{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
