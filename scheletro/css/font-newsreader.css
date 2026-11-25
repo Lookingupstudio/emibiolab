@@ -1,0 +1,10 @@
+/* Font (Mattia 25/11): stile Canela. Newsreader, gratuito (Google Fonts, Production Type).
+   per ora il suo parente gratuito più vicino, Fraunces Light (titoli), con General Sans per i testi. */
+@import url("https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&display=swap");
+@import url("https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap");
+:root{--serif:"Newsreader",Georgia,serif}
+body,button,input,select,textarea{font-family:"General Sans",Helvetica,Arial,sans-serif!important}
+body *:not(code):not(.mono){font-family:inherit!important}
+html body h1,html body h2,html body h3,html body .h1,html body .logo,html body .arte-testa h1,html body .arte .profilo .bio b,html body .arte-tre b,html body .storia-domanda,html body .righe li b{font-family:"Newsreader",Georgia,serif!important;font-weight:300!important;font-optical-sizing:auto}
+h1,.h1,.arte-testa h1{letter-spacing:-.025em!important;line-height:.95!important}
+.arte .profilo .bio b,.arte-tre b,.storia-domanda{letter-spacing:-.01em}
