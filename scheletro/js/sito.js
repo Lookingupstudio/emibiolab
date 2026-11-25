@@ -63,7 +63,7 @@
     if (tipo === 'passati') el.innerHTML = E.workshopPassati.map(p => `<li><span class="anno">${p.anno}</span><b>${esc(p.titolo)}</b><span class="muto piccolo">${esc(p.dove)}</span></li>`).join('');
     if (tipo === 'aree') el.innerHTML = E.aree.map((a, i) => `<a class="porta" href="archive.html?area=${a.codice}"><div class="riga"><div><div class="num">0${i + 1}</div><div class="titolo">${esc(a.nome)}</div><p>${esc(a.testo)}</p></div><span class="vai">Archive →</span></div></a>`).join('');
     if (tipo === 'esperienze') el.innerHTML = Object.entries(E.esperienze).map(([g, l]) => `<h3 style="margin-top:36px">${g}</h3><ul class="righe">${l.map(r => `<li><span class="anno">${r[0]}</span><b>${esc(r[1])}</b><span class="muto piccolo">${esc(r[2])}</span></li>`).join('')}</ul>`).join('');
-    if (tipo === 'nomi') el.innerHTML = E.affiliazioni.map(n => `<span>${esc(n)}</span>`).join('');
+    if (tipo === 'nomi') el.innerHTML = E.affiliazioni.map(n => `<span class="logo-box">Logo · ${esc(n)}</span>`).join('');
   });
 
   /* riga "next workshop" */
@@ -174,4 +174,16 @@
     document.querySelectorAll('[data-c]').forEach(b => b.addEventListener('click', () => { document.querySelectorAll('[data-c]').forEach(x => x.classList.remove('attivo')); b.classList.add('attivo'); disegna(b.dataset.c); }));
     disegna('All');
   }
+
+  /* BOZZA DI STRUTTURA: ogni foto diventa un riquadro grigio con la descrizione */
+  function segnaposti() {
+    document.querySelectorAll('main img').forEach(img => {
+      const d = document.createElement('div');
+      d.className = 'segnaposto';
+      d.innerHTML = `<span>${esc(img.alt || 'Photo')}</span>`;
+      img.replaceWith(d);
+    });
+  }
+  segnaposti();
+
 })();

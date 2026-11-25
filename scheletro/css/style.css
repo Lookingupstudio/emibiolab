@@ -172,3 +172,24 @@ details.faq p{margin-top:10px;color:#444}
 /* riga "prossimo workshop" */
 .prossimo{display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-size:14px;margin-top:28px}
 .prossimo .pallino{width:8px;height:8px;border-radius:50%;background:#e6007e;flex:none}
+
+/* segnaposto grigi al posto delle foto (bozza di struttura) */
+.segnaposto{width:100%;height:100%;min-height:120px;background:#e9e9e9;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;color:#8a8a8a;font-size:12px;letter-spacing:.1em;text-transform:uppercase;position:relative}
+.segnaposto::before{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - .5px),#d6d6d6 50%,transparent calc(50% + .5px)),linear-gradient(to top left,transparent calc(50% - .5px),#d6d6d6 50%,transparent calc(50% + .5px))}
+.segnaposto span{position:relative;background:#e9e9e9;padding:4px 8px}
+.nomi span.logo-box{width:150px;height:56px;background:#e9e9e9;display:flex;align-items:center;justify-content:center;font-size:10px;color:#8a8a8a;text-align:center;padding:6px}
+
+/* WIREFRAME NEUTRO (Mattia 25/11): niente regole della newsletter sul sito.
+   Via macchia rosa, bottoni rosa, titoli maiuscoli grassetti: solo struttura in grigi.
+   Lo stile vero arriva dopo, dalle ultime prove (test3). */
+h1,.h1,h2,.porta .titolo{text-transform:none;font-weight:600;letter-spacing:-.02em}
+h1,.h1{font-size:clamp(40px,6vw,84px);line-height:1}
+h2{font-size:clamp(26px,3vw,40px)}
+.macchia::before{display:none}
+.btn{border-radius:2px;background:#333}
+.btn.rosa{background:#e9e9e9;color:#333}
+.btn.linea{border-radius:2px;border-color:#999}
+.menu .cta{border-radius:2px;border-color:#999}
+.filtri button,.filtri select,.filtri input,.stato{border-radius:2px}
+.prossimo .pallino{background:#999}
+.percorso span{font-weight:600;text-transform:none}
