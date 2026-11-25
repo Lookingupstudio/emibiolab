@@ -147,3 +147,6 @@ body[data-pagina="home"] .piede{display:none}
 html body .arte-testa p.arte-frase{font-family:var(--serif)!important;font-weight:300;font-size:clamp(26px,2.7vw,42px)!important;line-height:1.22!important;
   color:var(--testo)!important;max-width:820px;letter-spacing:-.01em;margin-top:clamp(8px,2vh,24px)!important}
 html body .arte-testa p.arte-frase{max-width:1000px}html body .arte-titolo{max-width:1000px!important}
+/* statement = la filosofia (Mattia 25/11): "Matter is never still." grande, la descrizione piccola sotto */
+html body .arte-testa p.arte-frase{font-size:clamp(40px,4.6vw,72px)!important;line-height:1.02!important;letter-spacing:-.02em;margin-top:clamp(12px,3vh,36px)!important}
+.arte-testa p.arte-sotto{margin:-8px 0 0;font-size:16px;line-height:1.6;color:var(--tenue);text-align:left;max-width:520px}
