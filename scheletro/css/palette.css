@@ -44,3 +44,7 @@ a:hover{color:inherit}
 /* FIX: la storia chiusa restava sopra la pagina (trasparente) e bloccava clic e passaggio del mouse */
 .storia-vista[hidden]{display:none!important}
 .storia-vista:not(.aperta){pointer-events:none}
+/* niente corsivo al passaggio: la parola resta dritta e "ondeggia" come vista nell'acqua */
+.arte-porte a:hover .parola{font-style:normal!important;transform:translateX(10px)!important}
+.arte-porte .parola{display:inline-block}.arte-porte a.prova-acqua .parola{color:#fff!important;transform:translateX(10px)}.arte-porte a.prova-acqua .sotto{opacity:1;transform:none}
+.arte-porte a.prova-acqua .parola{color:#fff!important}
