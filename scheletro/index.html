@@ -4,7 +4,7 @@
 <meta property="og:title" content="Emi BioLab · Independent Design & Research Practice"><meta property="og:description" content="Emi BioLab is an independent design and research practice in Venice exploring matter through experimentation."><meta property="og:image" content="../img/filato-ciotola-blu.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=r8"><link rel="stylesheet" href="css/tema-test3.css?v=r9"><link rel="stylesheet" href="css/arte.css?v=n3"><link rel="stylesheet" href="css/palette.css?v=c6"></head>
+<link rel="stylesheet" href="css/style.css?v=r8"><link rel="stylesheet" href="css/tema-test3.css?v=r9"><link rel="stylesheet" href="css/arte.css?v=n3"><link rel="stylesheet" href="css/palette.css?v=c7"></head>
 <body data-pagina="home" data-sezione="">
 <main>
 
@@ -35,6 +35,7 @@
 </div>
 <div class="storia-vista" role="dialog" aria-modal="true" aria-label="Carola's story" hidden>
   <div class="storia-card">
+    <video class="storia-video" src="video/storia-laguna.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
     <div class="storia-barre"><i></i></div>
     <div class="storia-testa"><img data-vera src="img/carola-avatar.jpg" alt="" width="64" height="64"><b>Carola Emanuela Godja</b><button class="storia-chiudi" type="button" aria-label="Close">×</button></div>
     <p class="storia-domanda">Where would you like to go?</p>
@@ -51,8 +52,8 @@
 (function(){
   const v=document.querySelector('.storia-vista'),btn=document.querySelector('.avatar.storia');if(!v||!btn)return;
   let timer;
-  const apri=()=>{v.hidden=false;requestAnimationFrame(()=>v.classList.add('aperta'));btn.classList.add('vista');document.body.style.overflow='hidden';v.querySelector('.storia-scelte a').focus({preventScroll:true});clearTimeout(timer);timer=setTimeout(chiudi,15000);};
-  const chiudi=()=>{v.classList.remove('aperta');document.body.style.overflow='';clearTimeout(timer);setTimeout(()=>{v.hidden=true;btn.focus({preventScroll:true});},350);};
+  const apri=()=>{v.hidden=false;const vid=v.querySelector('.storia-video');if(vid){vid.play().catch(()=>{});}requestAnimationFrame(()=>v.classList.add('aperta'));btn.classList.add('vista');document.body.style.overflow='hidden';v.querySelector('.storia-scelte a').focus({preventScroll:true});clearTimeout(timer);timer=setTimeout(chiudi,15000);};
+  const chiudi=()=>{v.classList.remove('aperta');const vid=v.querySelector('.storia-video');if(vid)vid.pause();document.body.style.overflow='';clearTimeout(timer);setTimeout(()=>{v.hidden=true;btn.focus({preventScroll:true});},350);};
   btn.addEventListener('click',apri);document.querySelectorAll('.apri-storia').forEach(b=>b.addEventListener('click',apri));
   v.querySelector('.storia-chiudi').addEventListener('click',chiudi);
   v.addEventListener('click',e=>{if(e.target===v)chiudi();});
