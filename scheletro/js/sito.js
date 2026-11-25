@@ -177,7 +177,7 @@
 
   /* BOZZA DI STRUTTURA: ogni foto diventa un riquadro grigio con la descrizione */
   function segnaposti() {
-    document.querySelectorAll('main img').forEach(img => {
+    document.querySelectorAll('main img:not([data-vera])').forEach(img => {
       const d = document.createElement('div');
       d.className = 'segnaposto';
       d.innerHTML = `<span>${esc(img.alt || 'Photo')}</span>`;
