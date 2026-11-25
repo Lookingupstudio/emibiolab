@@ -1,0 +1,10 @@
+/* Font (Mattia 25/11): stile Canela. Canela è a pagamento (Commercial Type):
+   per ora il suo parente gratuito più vicino, Fraunces Light (titoli), con General Sans per i testi. */
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..500,0,0&display=swap");
+@import url("https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap");
+:root{--serif:"Fraunces",Georgia,serif}
+body,button,input,select,textarea{font-family:"General Sans",Helvetica,Arial,sans-serif!important}
+body *:not(code):not(.mono){font-family:inherit!important}
+html body h1,html body h2,html body h3,html body .h1,html body .logo,html body .arte-testa h1,html body .arte .profilo .bio b,html body .arte-tre b,html body .storia-domanda,html body .righe li b{font-family:"Fraunces",Georgia,serif!important;font-weight:300!important;font-variation-settings:"SOFT" 0,"WONK" 0}
+h1,.h1,.arte-testa h1{letter-spacing:-.025em!important;line-height:.95!important}
+.arte .profilo .bio b,.arte-tre b,.storia-domanda{letter-spacing:-.01em}
