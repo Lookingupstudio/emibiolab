@@ -11,7 +11,7 @@ HEAD='''<!doctype html>
 <main>
 {body}
 </main>
-<script src="js/contenuti.js"></script><script src="js/sito.js"></script><script src="js/animazioni.js"></script>
+<script src="js/contenuti.js"></script><script src="js/sito.js"></script><script src="js/animazioni.js"></script><script src="js/laguna.js"></script>
 </body></html>
 '''
 def bc(*l):
