@@ -128,3 +128,14 @@ body[data-pagina="home"] .piede{display:none}
 .avatar.storia{padding:3.5px;background:conic-gradient(from 210deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#feda75)!important;
   box-shadow:0 0 18px rgba(214,41,118,.35),0 0 32px rgba(250,126,30,.18)!important}
 .avatar.storia.vista{background:rgba(255,255,255,.3)!important;box-shadow:none!important}
+/* anello con la palette di Emi (sea glass, lilla iridescente, perla, bianco sale), iridescente e luminoso */
+.avatar.storia{background:conic-gradient(from 200deg,#B7C6C3,#A8A1BB,#D5D5D0,#C3CED0,#A8A1BB,#B7C6C3)!important;
+  box-shadow:0 0 16px rgba(168,161,187,.55),0 0 34px rgba(183,198,195,.3)!important}
+@media (prefers-reduced-motion:no-preference){
+  .avatar.storia:not(.vista){animation:anelloGira 6s linear infinite!important}
+  @keyframes anelloGira{0%{filter:brightness(1) hue-rotate(0deg)}50%{filter:brightness(1.3) hue-rotate(-12deg)}100%{filter:brightness(1) hue-rotate(0deg)}}
+}
+.avatar.storia{padding:4px;background:conic-gradient(from 200deg,#8fc3b9,#A8A1BB,#9a8ccc,#D5D5D0,#B7C6C3,#8fc3b9)!important;
+  box-shadow:0 0 18px rgba(154,140,204,.6),0 0 38px rgba(143,195,185,.35)!important}
+/* tutti i testi allineati sulla stessa linea a sinistra: foto sopra, nome e bio sotto (come il profilo IG da telefono) */
+.arte .profilo{flex-direction:column!important;align-items:flex-start!important;gap:18px!important}
