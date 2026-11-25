@@ -1,26 +1,26 @@
-/* Palette del sito (Mattia 25/11 notte, coolors 202326-b7c6c3-a2666f)
-   Carbon Black #202326 fondo · Ash Grey #B7C6C3 testo · Bianco #FFFFFF accento (al posto di Smoky Rose, Mattia 25/11) */
-:root{--fondo:#000000;--fondo2:#0d0f10;--testo:#B7C6C3;--tenue:#83908d;--slate:#6e7976;--linea:rgba(183,198,195,.16);--accento:#FFFFFF}
-html,body{background:#000!important;color:var(--testo)}
-.testa,.menu{background:rgba(0,0,0,.85)!important}
+/* Palette del sito (Mattia 26/11, coolors 0a0a09-d5d5d0-e1b3d8)
+   Onyx #0A0A09 fondo · Dust Grey #D5D5D0 testo · Pink Orchid #E1B3D8 solo accento soft in pochissimi punti */
+:root{--fondo:#0A0A09;--fondo2:#0d0f10;--testo:#D5D5D0;--tenue:#8a8a85;--slate:#6f6f6b;--linea:rgba(213,213,208,.16);--accento:#FFFFFF}
+html,body{background:#0A0A09!important;color:var(--testo)}
+.testa,.menu{background:rgba(10,10,9,.85)!important}
 .testa a,.menu a{color:var(--testo)}
-.menu .cta,.testa .cta{background:#FFFFFF!important;border-color:#FFFFFF!important;color:#202326!important}
-.menu .cta:hover,.testa .cta:hover{background:#B7C6C3!important}
-.logo.logo-segnaposto{border-color:rgba(183,198,195,.35)!important;color:var(--testo)!important}
+.menu .cta,.testa .cta{background:#FFFFFF!important;border-color:#FFFFFF!important;color:#0A0A09!important}
+.menu .cta:hover,.testa .cta:hover{background:#D5D5D0!important}
+.logo.logo-segnaposto{border-color:rgba(213,213,208,.35)!important;color:var(--testo)!important}
 a:hover{color:inherit}
 /* home */
 .arte-porte .parola{color:var(--testo)!important}
-.arte-porte:hover .parola{color:rgba(183,198,195,.2)!important}
+.arte-porte:hover .parola{color:rgba(213,213,208,.2)!important}
 .arte-porte .voce:hover .parola{color:#FFFFFF!important}
 .arte-porte .voce:hover .sotto{color:var(--testo)}
-.arte-vis{background:linear-gradient(160deg,rgba(255,255,255,.28),rgba(183,198,195,.14))!important}
+.arte-vis{background:linear-gradient(160deg,rgba(255,255,255,.28),rgba(213,213,208,.14))!important}
 .arte .profilo .bio b,.arte-testa h1{color:var(--testo)!important}
 .arte .profilo .bio .link,.arte-piede a:hover{color:#FFFFFF!important}
-.avatar.storia{background:conic-gradient(from 200deg,#FFFFFF,#B7C6C3,#FFFFFF)!important;box-shadow:0 0 16px rgba(255,255,255,.45)!important}
-.avatar.storia::after{border-color:#000!important}
-.arte-social a{color:var(--testo)!important;border-color:rgba(183,198,195,.25)!important}
+.avatar.storia{background:conic-gradient(from 200deg,#FFFFFF,#D5D5D0,#FFFFFF)!important;box-shadow:0 0 16px rgba(255,255,255,.45)!important}
+.avatar.storia::after{border-color:#0A0A09!important}
+.arte-social a{color:var(--testo)!important;border-color:rgba(213,213,208,.25)!important}
 .arte-social a:hover{border-color:#FFFFFF!important;background:rgba(255,255,255,.15)!important}
-.storia-card{background:linear-gradient(170deg,rgba(255,255,255,.35),rgba(0,0,0,.85))!important}
+.storia-card{background:linear-gradient(170deg,rgba(255,255,255,.35),rgba(10,10,9,.85))!important}
 .storia-scelte a:hover{background:rgba(255,255,255,.35)!important}
 /* social solo icone */
 .arte-social{gap:6px!important}
@@ -34,7 +34,7 @@ a:hover{color:inherit}
 .arte .profilo button.bio-ig{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:2px}.arte .profilo button.bio-ig:focus-visible{outline:2px solid #fff;outline-offset:4px}
 /* storia: fondo nero con video verticale della laguna che scorre, opacizzato (Mattia 25/11 notte) */
 .storia-vista{background:rgba(0,0,0,.72)!important}
-.storia-card{position:relative;overflow:hidden;background:#000!important;border-color:rgba(255,255,255,.12)!important}
+.storia-card{position:relative;overflow:hidden;background:#0A0A09!important;border-color:rgba(255,255,255,.12)!important}
 .storia-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.42;z-index:0;pointer-events:none;filter:saturate(.85)}
 .storia-card::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,.15) 40%,rgba(0,0,0,.65))}
 .storia-card>*:not(.storia-video){position:relative;z-index:2}
@@ -67,11 +67,11 @@ a:hover{color:inherit}
 .arte-porte .lettera{animation:none!important}
 .arte-porte .parola{transition:color .8s cubic-bezier(.2,.7,.2,1),opacity 1.2s ease,transform .9s cubic-bezier(.2,.7,.2,1)!important}
 .arte-porte .parola.posata{opacity:.72}
-html.prova .arte-porte .voce,html.prova .arte-testa,html.prova .arte-piede{animation:none!important;opacity:1!important}html.prova .arte-porte .parola{color:rgba(183,198,195,.2)!important}html.prova .arte-porte .voce.prova-acqua .parola{color:#fff!important}html.prova .arte-porte .voce.prova-acqua .sotto{opacity:1;transform:none}html.prova .arte-vis{display:none}
+html.prova .arte-porte .voce,html.prova .arte-testa,html.prova .arte-piede{animation:none!important;opacity:1!important}html.prova .arte-porte .parola{color:rgba(213,213,208,.2)!important}html.prova .arte-porte .voce.prova-acqua .parola{color:#fff!important}html.prova .arte-porte .voce.prova-acqua .sotto{opacity:1;transform:none}html.prova .arte-vis{display:none}
 .arte-porte .parola.posata{opacity:.55}
 /* telefono: parola accesa a turno + immagine accanto (al posto del passaggio del mouse) */
 @media (hover:none),(max-width:760px){
-  .arte-porte.cicla .parola{color:rgba(183,198,195,.28)!important;transition:color .9s ease!important}
+  .arte-porte.cicla .parola{color:rgba(213,213,208,.28)!important;transition:color .9s ease!important}
   .arte-porte.cicla .voce.attiva .parola{color:#fff!important}
   .arte-porte.cicla .voce::after{transition:opacity .6s}
   .arte-porte.cicla .voce.attiva::after{opacity:0}
@@ -99,3 +99,9 @@ html.prova .arte-porte .voce,html.prova .arte-testa,html.prova .arte-piede{anima
   .arte-porte{gap:clamp(6px,1.6vh,18px)!important;margin:clamp(20px,4vh,48px) 0!important}
 }
 .arte-porte .voce .esplora{margin-top:4px!important}
+/* Pink Orchid: solo accento soft (anello della storia, freccia di Explore al passaggio, filo del caricamento) */
+:root{--accento:#E1B3D8}
+.avatar.storia{background:conic-gradient(from 200deg,#E1B3D8,#D5D5D0,#E1B3D8)!important;box-shadow:0 0 16px rgba(225,179,216,.28)!important}
+.arte-porte .voce .esplora:hover span{color:#E1B3D8}
+.menu .cta,.testa .cta{background:#D5D5D0!important;border-color:#D5D5D0!important;color:#0A0A09!important}
+.menu .cta:hover,.testa .cta:hover{background:#fff!important}
