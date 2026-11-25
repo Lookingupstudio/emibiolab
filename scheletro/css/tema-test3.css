@@ -104,3 +104,8 @@ details.faq p{color:var(--tenue)}
   .home-porte .foto{display:none}
   .home-porte .porta .riga{padding:16px 0}
 }
+
+/* sfondo a gradienti (js/sfondo.js): le parti della pagina lasciano vedere il colore dietro */
+.testa{background:rgba(29,33,37,.55)}
+.sez,.piede,.hero{background:transparent}
+.segnaposto{background:rgba(35,40,45,.55)}
