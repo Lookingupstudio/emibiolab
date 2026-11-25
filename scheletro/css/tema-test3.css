@@ -216,3 +216,10 @@ html,body{background:var(--fondo)}
 .porta .segnaposto span,.hero-foto .segnaposto span{color:#4d5658}
 .fondatrice .ritratto .segnaposto{background:linear-gradient(170deg,#56605f,#777f7f 55%,#636c6c)}
 .fondatrice .ritratto .segnaposto span{color:#d5d5d0}
+
+/* Home a una schermata ripristinata (Mattia 25/11: il collage non piace).
+   Colori della palette sui suoi segnaposto. */
+.home-alto .hero-foto .segnaposto{background:linear-gradient(170deg,#2f3a3e,#26302f 50%,#3d4f52)}
+.home-alto .hero-foto .segnaposto span{color:#8d9799}
+.home-porte .porta .riga{border-top:1px solid var(--linea);padding-top:12px}
+.striscia-fondatrice .mini .segnaposto{background:linear-gradient(135deg,#b8b2cb,#a8a1bb 40%,#c3ced0)}
