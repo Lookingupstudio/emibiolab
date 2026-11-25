@@ -169,3 +169,10 @@ details.faq p{color:var(--tenue)}
 .segnaposto{background:linear-gradient(160deg,#343a41 0%,#2b3036 55%,#363c43 100%)}
 .c-macro{grid-column:4/7}
 @media (max-width:860px){.collage .c-sequenza{display:none}}
+
+/* Prova Calibri (Mattia 25/11): Calibri dove c'è (Windows/Office), altrimenti Carlito,
+   il suo gemello gratuito su Google Fonts con le stesse misure. */
+:root{--font:Calibri,'Carlito',Helvetica,Arial,sans-serif}
+body,.menu a,.lead,.modulo input,.modulo textarea{font-family:var(--font)}
+body{font-size:16px}
+.menu a{font-size:12.5px}
