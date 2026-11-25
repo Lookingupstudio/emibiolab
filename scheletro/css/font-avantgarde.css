@@ -1,0 +1,10 @@
+/* Prova font (Mattia 25/11): stile ITC Avant Garde Gothic.
+   ITC Avant Garde è a pagamento: qui usiamo TeX Gyre Adventor, il gemello gratuito (GUST Font License). */
+@font-face{font-family:"Adventor";src:url("../fonts/texgyreadventor-regular.otf") format("opentype");font-weight:400;font-display:swap}
+@font-face{font-family:"Adventor";src:url("../fonts/texgyreadventor-bold.otf") format("opentype");font-weight:700;font-display:swap}
+:root{--serif:"Adventor","Century Gothic",sans-serif}
+body,button,input,select,textarea{font-family:"Adventor","Century Gothic",sans-serif}
+h1,.h1,.arte-testa h1{letter-spacing:-.035em!important;font-weight:400}
+.arte .profilo .bio b,.arte-tre b,.storia-domanda{letter-spacing:-.02em}
+.logo{letter-spacing:.02em}
+body *:not(code):not(.mono){font-family:inherit}
