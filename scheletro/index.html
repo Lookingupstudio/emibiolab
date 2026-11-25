@@ -4,9 +4,9 @@
 <meta property="og:title" content="Emi BioLab · Independent Design & Research Practice"><meta property="og:description" content="Emi BioLab is an independent design and research practice in Venice exploring matter through experimentation."><meta property="og:image" content="../img/filato-ciotola-blu.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=r8"><link rel="stylesheet" href="css/tema-test3.css?v=r9"><link rel="stylesheet" href="css/arte.css?v=n3"><link rel="stylesheet" href="css/palette.css?v=c18"><link rel="stylesheet" href="css/transizioni.css?v=t1"><link rel="stylesheet" href="css/intro.css?v=i1"><script src="js/transizioni.js?v=t1" defer></script></head>
+<link rel="stylesheet" href="css/style.css?v=r8"><link rel="stylesheet" href="css/tema-test3.css?v=r9"><link rel="stylesheet" href="css/arte.css?v=v1"><link rel="stylesheet" href="css/palette.css?v=v3"><link rel="stylesheet" href="css/transizioni.css?v=t1"><link rel="stylesheet" href="css/intro.css?v=i2"><script src="js/transizioni.js?v=t1" defer></script></head>
 <body data-pagina="home" data-sezione="">
-<div class="intro" aria-hidden="true"><div class="intro-nome"><span>Emi</span> <span>BioLab</span></div><div class="intro-goccia"></div></div>
+<div class="intro" aria-hidden="true"><div class="intro-nome"><span>Emi</span> <span>BioLab</span></div><div class="intro-barra"><i></i></div><div class="intro-perc">0%</div></div>
 <script>
 /* caricamento iniziale: solo alla prima visita della sessione (Mattia 26/11) */
 (function(){
@@ -14,8 +14,14 @@
   var visto=false;try{visto=sessionStorage.getItem('emi-intro')==='1';sessionStorage.setItem('emi-intro','1');}catch(e){}
   if(visto||matchMedia('(prefers-reduced-motion: reduce)').matches){el.remove();return;}
   document.documentElement.classList.add('con-intro');
-  setTimeout(function(){el.classList.add('via');document.documentElement.classList.remove('con-intro');},2300);
-  setTimeout(function(){el.remove();},3400);
+  var barra=el.querySelector('.intro-barra i'),perc=el.querySelector('.intro-perc'),t0=performance.now(),dur=2000,caricato=false;
+  addEventListener('load',function(){caricato=true;});
+  (function g(now){
+    var t=Math.min(1,(now-t0)/dur);if(!caricato&&t>.9)t=.9; /* non arriva a 100 finché la pagina non è caricata */
+    var e=1-Math.pow(1-t,3),v=Math.round(e*100);
+    barra.style.transform='scaleX('+e+')';perc.textContent=v+'%';
+    if(v<100){requestAnimationFrame(g);}else{setTimeout(function(){el.classList.add('via');document.documentElement.classList.remove('con-intro');},350);setTimeout(function(){el.remove();},1600);}
+  })(t0);
 })();
 </script>
 <main>
@@ -33,9 +39,9 @@
     </nav>
   </header>
   <nav class="arte-porte" aria-label="Three directions">
-    <a href="education.html" data-vis="Education · hands at work"><span class="parola">Education</span><span class="sotto">Workshops, courses, the future School</span></a>
-    <a href="research.html" data-vis="Research · lagoon, water, matter"><span class="parola">Research</span><span class="sotto">Methodology, research areas, material archive</span></a>
-    <a href="projects.html" data-vis="Projects · documentation"><span class="parola">Projects</span><span class="sotto">Independent work and collaborations</span></a>
+    <div class="voce" data-vis="Education · hands at work"><span class="parola">Education</span><span class="sotto">Workshops, courses, the future School</span><a class="esplora" href="education.html">Explore Education <span aria-hidden="true">→</span></a></div>
+    <div class="voce" data-vis="Research · lagoon, water, matter"><span class="parola">Research</span><span class="sotto">Methodology, research areas, material archive</span><a class="esplora" href="research.html">Explore Research <span aria-hidden="true">→</span></a></div>
+    <div class="voce" data-vis="Projects · documentation"><span class="parola">Projects</span><span class="sotto">Independent work and collaborations</span><a class="esplora" href="projects.html">Explore Projects <span aria-hidden="true">→</span></a></div>
   </nav>
   <footer class="arte-piede">
     <div class="profilo">
@@ -77,7 +83,7 @@
 /* al passaggio su una direzione appare una sola immagine morbida che segue il mouse (per ora segnaposto) */
 (function(){
   var vis=document.querySelector('.arte-vis'),et=vis.querySelector('span'),x=0,y=0,tx=0,ty=0;
-  document.querySelectorAll('.arte-porte a').forEach(function(a){
+  document.querySelectorAll('.arte-porte .voce').forEach(function(a){
     a.addEventListener('mouseenter',function(){et.textContent=a.dataset.vis;vis.classList.add('su')});
     a.addEventListener('mouseleave',function(){vis.classList.remove('su')});
   });
@@ -89,7 +95,7 @@
 /* da telefono non c'è il passaggio del mouse: le tre parole si accendono a turno e accanto appare la loro immagine (Mattia 26/11) */
 (function(){
   if(!matchMedia('(hover: none), (max-width: 760px)').matches)return;
-  var porte=document.querySelector('.arte-porte'),voci=[].slice.call(document.querySelectorAll('.arte-porte a')),vis=document.querySelector('.arte-vis');
+  var porte=document.querySelector('.arte-porte'),voci=[].slice.call(document.querySelectorAll('.arte-porte .voce')),vis=document.querySelector('.arte-vis');
   if(!porte||!vis||!voci.length)return;
   var et=vis.querySelector('span'),i=0,ridotto=matchMedia('(prefers-reduced-motion: reduce)').matches;
   porte.classList.add('cicla');
@@ -102,7 +108,7 @@
   }
   function giro(){accendi(i);i=(i+1)%voci.length;}
   setTimeout(function(){giro();if(!ridotto)setInterval(giro,3200);},1400);
-  addEventListener('scroll',function(){var a=document.querySelector('.arte-porte a.attiva');if(a){var r=a.querySelector('.parola').getBoundingClientRect();vis.style.top=(r.top+r.height/2-75)+'px';}},{passive:true});
+  addEventListener('scroll',function(){var a=document.querySelector('.arte-porte .voce.attiva');if(a){var r=a.querySelector('.parola').getBoundingClientRect();vis.style.top=(r.top+r.height/2-75)+'px';}},{passive:true});
 })();
 </script>
 </main>

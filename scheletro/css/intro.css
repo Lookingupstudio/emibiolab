@@ -9,3 +9,8 @@
 @keyframes introNome{to{opacity:1;filter:blur(0);transform:none}}
 @keyframes introGoccia{0%{opacity:0;transform:scale(.4);box-shadow:0 0 0 0 rgba(183,198,195,.5)}30%{opacity:1}100%{opacity:0;transform:scale(1);box-shadow:0 0 0 46px rgba(183,198,195,0)}}
 html.con-intro body{overflow:hidden}
+/* filo di caricamento da sinistra a destra con la percentuale (Mattia 26/11) */
+.intro-goccia{display:none}
+.intro-barra{width:min(320px,60vw);height:1px;background:rgba(183,198,195,.18);overflow:hidden}
+.intro-barra i{display:block;height:100%;width:100%;background:#fff;transform:scaleX(0);transform-origin:left center}
+.intro-perc{font-family:"Inter Tight",system-ui,sans-serif;font-size:12px;letter-spacing:.16em;color:#83908d;font-variant-numeric:tabular-nums;margin-top:-14px}

@@ -11,8 +11,8 @@ a:hover{color:inherit}
 /* home */
 .arte-porte .parola{color:var(--testo)!important}
 .arte-porte:hover .parola{color:rgba(183,198,195,.2)!important}
-.arte-porte a:hover .parola{color:#FFFFFF!important}
-.arte-porte a:hover .sotto{color:var(--testo)}
+.arte-porte .voce:hover .parola{color:#FFFFFF!important}
+.arte-porte .voce:hover .sotto{color:var(--testo)}
 .arte-vis{background:linear-gradient(160deg,rgba(255,255,255,.28),rgba(183,198,195,.14))!important}
 .arte .profilo .bio b,.arte-testa h1{color:var(--testo)!important}
 .arte .profilo .bio .link,.arte-piede a:hover{color:#FFFFFF!important}
@@ -45,19 +45,19 @@ a:hover{color:inherit}
 .storia-vista[hidden]{display:none!important}
 .storia-vista:not(.aperta){pointer-events:none}
 /* niente corsivo al passaggio: la parola resta dritta e "ondeggia" come vista nell'acqua */
-.arte-porte a:hover .parola{font-style:normal!important;transform:translateX(10px)!important}
-.arte-porte .parola{display:inline-block}.arte-porte a.prova-acqua .parola{color:#fff!important;transform:translateX(10px)}.arte-porte a.prova-acqua .sotto{opacity:1;transform:none}
-.arte-porte a.prova-acqua .parola{color:#fff!important}
+.arte-porte .voce:hover .parola{font-style:normal!important;transform:translateX(10px)!important}
+.arte-porte .parola{display:inline-block}.arte-porte .voce.prova-acqua .parola{color:#fff!important;transform:translateX(10px)}.arte-porte .voce.prova-acqua .sotto{opacity:1;transform:none}
+.arte-porte .voce.prova-acqua .parola{color:#fff!important}
 /* effetto onda: al passaggio le lettere salgono e scendono una dopo l'altra, come un'onda che scorre */
 
 .arte-porte .lettera{display:inline-block;transform:translateY(0);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 @media (prefers-reduced-motion:no-preference){
-  .arte-porte a:hover .lettera,.arte-porte a.prova-acqua .lettera{animation:onda 1.8s ease-in-out infinite;animation-delay:calc(var(--i) * .09s)}
+  .arte-porte .voce:hover .lettera,.arte-porte .voce.prova-acqua .lettera{animation:onda 1.8s ease-in-out infinite;animation-delay:calc(var(--i) * .09s)}
 }
 @keyframes onda{0%,100%{transform:translateY(0)}50%{transform:translateY(-.09em)}}
 /* onda più morbida: lenta, bassa, e dove passa la cresta la lettera si opacizza e sfuma un poco (Mattia 25/11) */
 @media (prefers-reduced-motion:no-preference){
-  .arte-porte a:hover .lettera,.arte-porte a.prova-acqua .lettera{animation:ondaMorbida 2.8s cubic-bezier(.45,0,.55,1) infinite!important;animation-delay:calc(var(--i) * .14s)!important}
+  .arte-porte .voce:hover .lettera,.arte-porte .voce.prova-acqua .lettera{animation:ondaMorbida 2.8s cubic-bezier(.45,0,.55,1) infinite!important;animation-delay:calc(var(--i) * .14s)!important}
 }
 @keyframes ondaMorbida{
   0%,100%{transform:translateY(0);opacity:1;filter:blur(0)}
@@ -67,14 +67,14 @@ a:hover{color:inherit}
 .arte-porte .lettera{animation:none!important}
 .arte-porte .parola{transition:color .8s cubic-bezier(.2,.7,.2,1),opacity 1.2s ease,transform .9s cubic-bezier(.2,.7,.2,1)!important}
 .arte-porte .parola.posata{opacity:.72}
-html.prova .arte-porte a,html.prova .arte-testa,html.prova .arte-piede{animation:none!important;opacity:1!important}html.prova .arte-porte .parola{color:rgba(183,198,195,.2)!important}html.prova .arte-porte a.prova-acqua .parola{color:#fff!important}html.prova .arte-porte a.prova-acqua .sotto{opacity:1;transform:none}html.prova .arte-vis{display:none}
+html.prova .arte-porte .voce,html.prova .arte-testa,html.prova .arte-piede{animation:none!important;opacity:1!important}html.prova .arte-porte .parola{color:rgba(183,198,195,.2)!important}html.prova .arte-porte .voce.prova-acqua .parola{color:#fff!important}html.prova .arte-porte .voce.prova-acqua .sotto{opacity:1;transform:none}html.prova .arte-vis{display:none}
 .arte-porte .parola.posata{opacity:.55}
 /* telefono: parola accesa a turno + immagine accanto (al posto del passaggio del mouse) */
 @media (hover:none),(max-width:760px){
   .arte-porte.cicla .parola{color:rgba(183,198,195,.28)!important;transition:color .9s ease!important}
-  .arte-porte.cicla a.attiva .parola{color:#fff!important}
-  .arte-porte.cicla a::after{transition:opacity .6s}
-  .arte-porte.cicla a.attiva::after{opacity:0}
+  .arte-porte.cicla .voce.attiva .parola{color:#fff!important}
+  .arte-porte.cicla .voce::after{transition:opacity .6s}
+  .arte-porte.cicla .voce.attiva::after{opacity:0}
   .arte-vis{display:flex!important;position:fixed!important;left:auto!important;right:16px;transform:none!important;width:112px!important;height:150px!important;padding:10px!important;border-radius:18px!important}
   .arte-vis span{font-size:9px!important;line-height:1.3}
 }
@@ -86,3 +86,16 @@ html.prova .arte-porte a,html.prova .arte-testa,html.prova .arte-piede{animation
   .arte-porte{gap:clamp(14px,3.2vh,28px)!important}
   .arte-porte .parola{line-height:1.08!important}
 }
+/* 26/11: le parole non sono più link, si clicca solo "Explore ... →" sotto ciascuna */
+.arte-porte .voce{flex-wrap:wrap;cursor:default}
+.arte-porte .voce .esplora{flex-basis:100%;order:3;margin-top:6px;font-size:13px;letter-spacing:.04em;color:var(--tenue);text-decoration:none;width:max-content;transition:color .4s}
+.arte-porte .voce .esplora span{display:inline-block;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.arte-porte .voce .esplora:hover{color:#fff}.arte-porte .voce .esplora:hover span{transform:translateX(6px)}
+.arte-porte .voce::after{content:none!important}
+.arte-porte .voce:hover .esplora,.arte-porte .voce.attiva .esplora{color:#fff}
+.arte-porte .voce .esplora{margin-top:-2px!important;padding:4px 0}
+@media (min-width:761px){
+  .arte-porte .parola{font-size:clamp(56px,min(9vw,11vh),150px)!important;line-height:.92!important}
+  .arte-porte{gap:clamp(6px,1.6vh,18px)!important;margin:clamp(20px,4vh,48px) 0!important}
+}
+.arte-porte .voce .esplora{margin-top:4px!important}
