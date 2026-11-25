@@ -99,3 +99,28 @@ body[data-pagina="home"] .piede{display:none}
   background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);font-size:16px;transition:background .3s,transform .3s}
 .storia-scelte a small{font-size:12px;color:rgba(255,255,255,.65)}
 .storia-scelte a:hover,.storia-scelte a:focus-visible{background:rgba(255,255,255,.24);transform:translateX(4px);outline:none}
+
+/* 25/11 sera: via le parole giganti. Home ariosa: titolo, Carola, frase e tre segnalazioni (Mattia) */
+.arte{grid-template-rows:1fr auto!important;padding-top:clamp(40px,10vh,130px)!important;padding-bottom:clamp(40px,8vh,90px)!important}
+.arte-testa{align-self:center;display:block!important}
+.arte-titolo{gap:clamp(28px,4.5vh,48px)!important;max-width:760px}
+.arte-testa h1{font-size:clamp(52px,6.2vw,96px)!important;line-height:.95!important;letter-spacing:-.005em!important}
+.avatar.storia{width:84px;height:84px}
+.arte .profilo{gap:22px}
+.arte .profilo .bio b{font-size:clamp(22px,1.8vw,26px)!important}
+.arte .profilo .bio span{font-size:15px!important;line-height:1.55!important}
+.arte .profilo .bio .link{margin-top:6px}
+.arte-testa p.arte-frase{font-size:clamp(17px,1.35vw,20px)!important;line-height:1.6!important;color:var(--tenue);max-width:560px}
+.arte-tre{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,72px);margin-top:clamp(56px,10vh,120px)}
+.arte-tre a{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--testo)}
+.arte-tre small{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--tenue)}
+.arte-tre b{font-family:var(--serif);font-weight:400;font-size:clamp(22px,1.9vw,28px);line-height:1.15}
+.arte-tre span{font-size:14px;line-height:1.5;color:var(--tenue);transition:color .4s}
+.arte-tre a:hover b{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.arte-tre a:hover span{color:var(--testo)}
+.arte-tre{animation:arteSale 1.2s .5s cubic-bezier(.2,.7,.2,1) both}
+@media (max-width:860px){
+  .arte-tre{grid-template-columns:1fr;gap:34px;margin-top:64px}
+  .avatar.storia{width:72px;height:72px}
+}
+@media (prefers-reduced-motion:reduce){.arte-tre{animation:none}}
