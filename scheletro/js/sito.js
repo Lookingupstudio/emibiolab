@@ -9,7 +9,7 @@
 
   /* striscia bozza */
   document.body.insertAdjacentHTML('afterbegin',
-    '<div class="bozza-barra">Site skeleton from Emi\'s brief · structure for review · grey italic text and example entries are placeholders</div>');
+    '<div class="bozza-barra">Site skeleton from Emi\'s brief · structure for review · photos are placeholders · lilac notes and example entries to write with Emi</div>');
 
   /* header */
   const voci = [['education', 'Education', 'education.html'], ['research', 'Research', 'research.html'], ['projects', 'Projects', 'projects.html'], ['about', 'About', 'about.html'], ['contact', 'Contact', 'contact.html']];
