@@ -87,3 +87,20 @@ details.faq p{color:var(--tenue)}
 .prossimo{font-family:var(--mono);font-size:12px}
 .prossimo b{font-weight:400}
 .prossimo .pallino{background:var(--iri)}
+
+/* home a una schermata, tema scuro */
+.home-alto h1{font-size:clamp(72px,9vw,150px)}
+.striscia-fondatrice b,.striscia-voce b{font-family:var(--serif);font-weight:400;font-size:20px}
+.striscia-fondatrice span:not(.vai),.nomi-riga{color:var(--tenue);font-family:var(--mono);font-size:11px}
+.striscia-fondatrice .mini .segnaposto{min-height:0;padding:0;font-size:0}
+.striscia-fondatrice .mini .segnaposto span{display:none}
+.home-alto h1{font-size:clamp(56px,min(9vw,15vh),150px)}
+.home-alto .hero-foto{height:clamp(160px,27vh,320px)}
+.home-porte .foto{height:clamp(90px,14vh,190px)}
+.apri{color:var(--testo);font-family:var(--mono);font-weight:400;text-transform:none}
+@media (max-width:860px){
+  .home-alto .hero-foto{height:200px}
+  .home-porte{gap:0}
+  .home-porte .foto{display:none}
+  .home-porte .porta .riga{padding:16px 0}
+}

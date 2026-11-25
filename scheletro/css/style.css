@@ -193,3 +193,27 @@ h2{font-size:clamp(26px,3vw,40px)}
 .filtri button,.filtri select,.filtri input,.stato{border-radius:2px}
 .prossimo .pallino{background:#999}
 .percorso span{font-weight:600;text-transform:none}
+
+/* HOME A UNA SCHERMATA (Mattia 25/11): identità + 3 porte, il resto nelle pagine interne */
+.home{min-height:calc(100vh - 64px - 26px);display:grid;grid-template-rows:auto 1fr auto;gap:clamp(16px,2.2vh,28px);padding-top:clamp(20px,3vh,40px);padding-bottom:clamp(16px,2.5vh,28px)}
+.home-alto{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);align-items:end}
+.home-alto h1{font-size:clamp(56px,8vw,132px)}
+.home-alto .lead{margin-top:14px;font-size:clamp(17px,1.5vw,21px)}
+.home-alto .prossimo{margin-top:16px}
+.home-alto .hero-foto{margin:0;aspect-ratio:auto;height:clamp(180px,30vh,320px)}
+.home-porte{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,32px);align-content:end}
+.home-porte .foto{aspect-ratio:auto;height:clamp(110px,17vh,190px);margin-bottom:12px}
+.home-porte .num{display:block;margin-bottom:4px}
+.home-porte p{margin-top:4px;font-size:14px}
+.home-striscia{display:grid;grid-template-columns:1.4fr 1fr 1.2fr;gap:24px;border-top:1px solid var(--linea);padding-top:16px;align-items:center}
+.home-striscia a{text-decoration:none}
+.striscia-fondatrice{display:flex;gap:14px;align-items:center}
+.striscia-fondatrice .mini{width:52px;height:52px;flex:none}
+.striscia-fondatrice b,.striscia-voce b{display:block;font-weight:600}
+.striscia-fondatrice span:not(.vai),.nomi-riga{font-size:13px;color:var(--grigio)}
+.striscia-fondatrice .vai{margin-left:auto}
+.striscia-voce{display:flex;flex-direction:column;gap:2px}
+.striscia-voce .occhiello{margin:0}
+.striscia-voce .vai{margin-top:2px}
+body[data-pagina="home"] .piede{display:none}
+@media (max-width:860px){.home{min-height:0}.home-alto,.home-porte,.home-striscia{grid-template-columns:1fr}.home-porte .foto{height:140px}}
