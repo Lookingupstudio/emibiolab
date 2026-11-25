@@ -176,3 +176,43 @@ details.faq p{color:var(--tenue)}
 body,.menu a,.lead,.modulo input,.modulo textarea{font-family:var(--font)}
 body{font-size:16px}
 .menu a{font-size:12.5px}
+
+/* Un po' di colore dalla palette di Emi (Mattia 25/11), sulla versione scura.
+   Lagoon black #202326 · Mineral grey #777F7F · Pearl grey #C3CED0 · Sea glass #B7C6C3
+   Iridescent lilac #A8A1BB · Salt white #D5D5D0 */
+:root{--fondo:#202326;--fondo2:#272b2f;--testo:#e9ecea;--tenue:#a9b3b4;--slate:#777F7F;
+  --perla:#C3CED0;--seaglass:#B7C6C3;--lilla:#A8A1BB;--sale:#D5D5D0;--minerale:#777F7F}
+html,body{background:var(--fondo)}
+.testa{background:rgba(32,35,38,.9)}
+::selection{background:var(--lilla);color:#202326}
+
+/* accenti */
+.bozza{color:var(--lilla)}
+.c-sotto,.occhiello{color:var(--seaglass)}
+.prossimo .pallino{background:var(--lilla)}
+.menu a.attivo{text-decoration-color:var(--lilla)}
+.menu .cta{border-color:var(--lilla);color:var(--perla)}
+.menu .cta:hover{background:var(--lilla);color:#202326}
+.c-voce:hover h2,.porta:hover .titolo{color:var(--lilla)}
+.vai,.c-piede a{color:var(--perla)}
+.btn:hover{background:var(--seaglass);border-color:var(--seaglass);color:#202326}
+.percorso span::before,.punti li::before{border-color:var(--seaglass)}
+.stato{border-color:var(--lilla);color:var(--lilla)}
+.filtri button.attivo{background:var(--seaglass);border-color:var(--seaglass);color:#202326}
+
+/* segnaposto: i toni della palette, alternati chiari e scuri come saranno le foto */
+.segnaposto{background:linear-gradient(160deg,#3a4145,#2e3438 60%,#3c4347);color:#8d9799}
+.segnaposto span{color:#8d9799}
+.c-grande .segnaposto{background:linear-gradient(170deg,#2f3a3e,#26302f 50%,#3d4f52)}
+.c-macro .segnaposto{background:linear-gradient(135deg,#b8b2cb,#a8a1bb 38%,#c3ced0 72%,#b7c6c3)}
+.c-macro .segnaposto span,.c-sequenza .segnaposto span,.c-verticale .segnaposto span{color:#4d5658}
+.c-verticale .segnaposto{background:linear-gradient(165deg,#c3ced0,#b3c0c2 60%,#d5d5d0)}
+.c-sequenza .segnaposto{background:linear-gradient(160deg,#b7c6c3,#a3b5b1)}
+.c-progetti .segnaposto{background:linear-gradient(170deg,#56605f,#777f7f 55%,#636c6c)}
+.c-progetti .segnaposto span{color:#d5d5d0}
+.porta:nth-child(3n+1) .segnaposto,.hero-foto .segnaposto{background:linear-gradient(165deg,#c3ced0,#b3c0c2 60%,#d5d5d0)}
+.porta:nth-child(3n+2) .segnaposto{background:linear-gradient(160deg,#b7c6c3,#a3b5b1)}
+.porta:nth-child(3n) .segnaposto{background:linear-gradient(135deg,#b8b2cb,#a8a1bb 40%,#c3ced0)}
+.porta .segnaposto span,.hero-foto .segnaposto span{color:#4d5658}
+.fondatrice .ritratto .segnaposto{background:linear-gradient(170deg,#56605f,#777f7f 55%,#636c6c)}
+.fondatrice .ritratto .segnaposto span{color:#d5d5d0}
