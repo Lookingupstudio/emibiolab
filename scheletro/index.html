@@ -86,10 +86,11 @@
   var mappa=document.querySelector('#onda-parola feDisplacementMap'),off=document.querySelector('#onda-parola feOffset');
   if(!mappa||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   var corsa=null;
+  function ferma(){if(corsa){cancelAnimationFrame(corsa.id);corsa.p.style.filter='';corsa=null;}mappa.setAttribute('scale','0');}
   function onda(p){
-    if(corsa)cancelAnimationFrame(corsa.id);
+    ferma();
     p.style.filter='url(#onda-parola)';p.classList.remove('posata');
-    var t0=performance.now(),dur=1900;
+    var t0=performance.now(),dur=3400;
     corsa={p:p};
     (function g(now){
       var t=Math.min(1,(now-t0)/dur),e=Math.sin(Math.PI*t);
@@ -100,7 +101,7 @@
   document.querySelectorAll('.arte-porte a').forEach(function(a){
     var p=a.querySelector('.parola');
     a.addEventListener('mouseenter',function(){onda(p);});
-    a.addEventListener('mouseleave',function(){p.classList.remove('posata');});
+    a.addEventListener('mouseleave',function(){if(corsa&&corsa.p===p)ferma();p.classList.remove('posata');});
   });
   if(location.search.indexOf('onda')>-1){document.documentElement.classList.add('prova');var a2=document.querySelectorAll('.arte-porte a')[1];a2.classList.add('prova-acqua');onda(a2.querySelector('.parola'));}
 })();
