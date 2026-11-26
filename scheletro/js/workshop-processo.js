@@ -15,7 +15,7 @@
   var proc=document.querySelector('.processo'),passi=[].slice.call(document.querySelectorAll('.passi li')),foto=[].slice.call(document.querySelectorAll('.processo-foto .segnaposto'));
   var vetro=document.querySelector('.vetro'),vpasso=document.querySelector('.vetro-passo');
   var nera=document.querySelector('.nera[data-scena]'),ruota=document.querySelector('.ruota'),righe=[].slice.call(document.querySelectorAll('.frase-grande span'));
-  var viaggio=document.querySelector('.viaggio'),tela=document.querySelector('.viaggio-tela'),vtxt=[].slice.call(document.querySelectorAll('.viaggio-testi li')),vbar=document.querySelector('.viaggio-barra'),vt=0;
+  var viaggio=document.querySelector('.fondo-viaggio'),tela=document.querySelector('.viaggio-tela'),vtxt=[].slice.call(document.querySelectorAll('.viaggio-testi li')),vbar=document.querySelector('.viaggio-barra'),vt=0;
   /* fotogrammi del video: si caricano prima uno ogni 8, poi si riempiono i buchi */
   var fot=[],TOT=tela?+tela.dataset.totale:0,ctx=tela&&tela.getContext('2d'),ultimo=-1;
   function nome(i){return tela.dataset.frame.replace('{n}',('00'+(i+1)).slice(-3));}
@@ -42,7 +42,7 @@
       neb.style.setProperty('--n',tra(p,.45,.7).toFixed(3));
       var f=tra(p,.55,.75);zfr.style.setProperty('--f',f.toFixed(3));zfr.style.setProperty('--fy',((1-f)*40).toFixed(1)+'px');}
     /* viaggio: il video avanza con lo scroll, fotogramma per fotogramma */
-    if(viaggio&&tela){var pv=prog(viaggio);vt+=(pv-vt)*.14;disegna(vt);
+    if(viaggio&&tela){var pv=Math.min(1,Math.max(0,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)));vt+=(pv-vt)*.14;disegna(vt);
       var k=0;vtxt.forEach(function(l,i){if(vt>=+l.dataset.t-0.045)k=i;});vtxt.forEach(function(l,i){l.classList.toggle('su',i===k);});
       if(vbar)vbar.style.setProperty('--p',pv.toFixed(3));}
     /* processo: passo attivo in base allo scroll */
