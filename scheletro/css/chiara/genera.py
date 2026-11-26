@@ -1,7 +1,7 @@
 # Genera la variante CHIARA della palette (Mattia/Emi 26/11): bianco, grigio sporco, panna chiaro, antracite, rosa leggero nei dettagli.
 # Uso: python3 css/chiara/genera.py  (dalla cartella scheletro). Rigenera css/chiara/*.css dai file originali.
 import re,os
-FILE=['tema-test3.css','arte.css','palette.css','intro.css','animazioni.css','workshop-processo.css']
+FILE=['tema-test3.css','arte.css','palette.css','intro.css','animazioni.css']
 HEX={'#0a0a09':'#F3EFE6','#1d2125':'#F3EFE6','#0d0f10':'#EDE8DD','#000':'#F3EFE6','#000000':'#F3EFE6','#141413':'#2F2F2D','#161615':'#E6E1D6',
  '#23282d':'#FFFFFF','#d5d5d0':'#2F2F2D','#f1f2f3':'#2F2F2D','#dfe2e5':'#2F2F2D','#fff':'#1E1E1C','#ffffff':'#1E1E1C',
  '#b9bec3':'#8E8A80','#8a8a85':'#8E8A80','#8b949d':'#8E8A80','#6f6f6b':'#A8A398','#c4abc0':'#E1B3D8','#25292d':'#F3EFE6',
