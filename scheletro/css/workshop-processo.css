@@ -1,12 +1,12 @@
 /* Pagina workshop Algi Yarn, struttura e movimenti presi da alethia.earth (Mattia 26/11).
    Palette Emi: Onyx #0A0A09, Dust Grey #D5D5D0, Pink Orchid #E1B3D8 come accento. */
 :root{--fondo:#0A0A09;--testo:#D5D5D0;--tenue:#8a8a85;--rosa:#E1B3D8;--chiaro:#F2F1EE;--inchiostro:#141413;
-  --titolo:"Fira Sans Extra Condensed","Arial Narrow",sans-serif;--testo-f:"Inter Tight",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+  --titolo:"Instrument Serif",Georgia,serif;--testo-f:"Inter Tight",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--fondo)}
 body{background:var(--fondo);color:var(--testo);font:400 16px/1.5 var(--testo-f);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-h1,h2,h3{font-family:var(--titolo);font-weight:300;letter-spacing:-.01em;line-height:.98}
+h1,h2,h3{font-family:var(--titolo);font-weight:400;letter-spacing:-.01em;line-height:.98}
 .tag{font:400 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--rosa)}
 .tag.scuro{color:#6d4b66}
 
