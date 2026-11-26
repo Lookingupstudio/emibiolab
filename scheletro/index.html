@@ -4,7 +4,7 @@
 <meta property="og:title" content="Emi BioLab · Independent Design & Research Practice"><meta property="og:description" content="Emi BioLab is an independent design and research practice in Venice exploring matter through experimentation."><meta property="og:image" content="../img/filato-ciotola-blu.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=r8"><link rel="stylesheet" href="css/tema-test3.css?v=r9"><link rel="stylesheet" href="css/arte.css?v=v1"><link rel="stylesheet" href="css/palette.css?v=o1"><link rel="stylesheet" href="css/animazioni.css?v=q4"><link rel="stylesheet" href="css/transizioni.css?v=t1"><link rel="stylesheet" href="css/intro.css?v=o1"><script src="js/palette-variante.js?v=q5"></script><script src="js/transizioni.js?v=t1" defer></script></head>
+<link rel="stylesheet" href="css/style.css?v=r8"><link rel="stylesheet" href="css/tema-test3.css?v=r9"><link rel="stylesheet" href="css/arte.css?v=v1"><link rel="stylesheet" href="css/palette.css?v=o1"><link rel="stylesheet" href="css/animazioni.css?v=q4"><link rel="stylesheet" href="css/transizioni.css?v=t1"><link rel="stylesheet" href="css/intro.css?v=o1"><link rel="stylesheet" href="css/hero-video.css?v=h1"><script src="js/palette-variante.js?v=q5"></script><script src="js/transizioni.js?v=t1" defer></script></head>
 <body data-pagina="home" data-sezione="">
 <div class="intro" aria-hidden="true"><div class="intro-nome"><span>Emi</span> <span>BioLab</span></div><div class="intro-barra"><i></i></div><div class="intro-perc">0%</div></div>
 <script>
@@ -22,6 +22,19 @@
     barra.style.transform='scaleX('+e+')';perc.textContent=v+'%';
     if(v<100){requestAnimationFrame(g);}else{setTimeout(function(){el.classList.add('via');document.documentElement.classList.remove('con-intro');},350);setTimeout(function(){el.remove();},1600);}
   })(t0);
+})();
+</script>
+<div class="hero-sfondo" aria-hidden="true"><video muted loop playsinline webkit-playsinline autoplay preload="auto"></video></div>
+<script>
+/* sceglie il video orizzontale o verticale in base allo schermo */
+(function(){
+  var v=document.querySelector('.hero-sfondo video');if(!v)return;
+  var f=matchMedia('(orientation: portrait)').matches?'9x16':'16x9';
+  v.poster='video/hero-'+f+'.jpg';
+  v.innerHTML='<source src="video/hero-'+f+'.webm" type="video/webm"><source src="video/hero-'+f+'.mp4" type="video/mp4">';
+  v.muted=true;v.load();
+  v.addEventListener('playing',function(){v.classList.add('pronto')},{once:true});
+  var p=v.play();if(p&&p.catch)p.catch(function(){v.classList.add('pronto')});
 })();
 </script>
 <main>
