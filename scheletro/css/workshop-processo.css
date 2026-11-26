@@ -161,7 +161,7 @@ html.pronto .sale span{transform:none;opacity:1}
 .barra.su-chiaro .bottone{background:var(--inchiostro);color:var(--chiaro)}
 
 /* 2. VIAGGIO: piano sequenza dall'alga al filo (Mattia 26/11: "uno shot unico") */
-.viaggio{height:900vh}
+.viaggio{height:1300vh}
 .viaggio-fisso{position:sticky;top:0;height:100vh;overflow:hidden;background:#000}
 .viaggio-strati{position:absolute;inset:0}
 .viaggio-strati img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;mix-blend-mode:screen;will-change:transform,opacity,filter;transform-origin:50% 50%}
@@ -174,3 +174,5 @@ html.pronto .sale span{transform:none;opacity:1}
 .viaggio-barra i{display:block;width:100%;height:calc(var(--p,0)*100%);background:var(--rosa)}
 @media (prefers-reduced-motion:reduce){.viaggio{height:auto}.viaggio-fisso{position:relative}.viaggio-strati img:last-child{opacity:1}.viaggio-testi li:last-child{opacity:1}}
 .viaggio-testi li{transition:opacity .45s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+
+.viaggio-tela{position:absolute;inset:0;width:100%;height:100%;display:block;background:#000 url(../video/viaggio-poster.jpg) center/cover no-repeat}
